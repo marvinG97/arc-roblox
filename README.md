@@ -2,20 +2,30 @@
 
 Jeu Roblox de type tycoon, codé en Luau avec l'aide d'outils d'IA générative.
 
-**État** : phase 1 terminée. La boucle de base est jouable en local. L'argent n'est pas encore sauvegardé entre deux parties.
+**État** : phase 2 terminée. La boucle de base est jouable, et l'argent comme les améliorations sont conservés entre deux parties. Le jeu est enregistré sur Roblox en privé ; il n'est pas encore publié.
 
 ## Le jeu
 
-Un distributeur crée des blocs, un convoyeur les transporte et un collecteur les transforme en argent. À 50 $, marcher sur le bouton rouge double la cadence.
+Un distributeur crée des blocs, un convoyeur les transporte et un collecteur les transforme en argent (5 $ par bloc). Marcher sur le bouton rouge achète le niveau de cadence suivant.
 
-| Réglage | Valeur |
-| --- | --- |
-| Cadence de départ | 1 bloc toutes les 1,5 s |
-| Gain par bloc | 5 $ |
-| Prix de l'amélioration | 50 $ (10 blocs) |
-| Cadence améliorée | 1 bloc toutes les 0,75 s |
+| Niveau | Prix | Cadence obtenue | Attente avant l'achat |
+| --- | --- | --- | --- |
+| Départ | | 1 bloc toutes les 1,5 s | |
+| 1 | 50 $ | 1,2 s | 15 s |
+| 2 | 190 $ | 1 s | 46 s |
+| 3 | 450 $ | 0,75 s | 90 s |
+| 4 | 1 200 $ | 0,5 s | 180 s |
+
+Les prix sont calculés dans `docs/economie.xlsx` : prix = attente visée × revenu par seconde, puis arrondi.
 
 L'argent et les achats sont calculés par le serveur. Il y a un seul tycoon, attribué au premier joueur arrivé.
+
+## Sauvegarde
+
+- **Données** : l'argent et le niveau de cadence, dans le DataStore de Roblox, sous l'identifiant du joueur.
+- **Moments** : au départ du joueur, toutes les 60 s et à la fermeture du serveur.
+- **En cas de panne** : trois essais. Si le chargement échoue, le joueur peut jouer, mais rien n'est enregistré pendant cette partie, pour ne pas écraser sa vraie sauvegarde. Le bouton affiche « sauvegarde indisponible ».
+- **Limite connue** : un joueur qui change de serveur très vite peut recharger la sauvegarde précédente, car il n'y a pas de verrou entre serveurs.
 
 ## Lancer le projet
 
@@ -24,12 +34,15 @@ L'argent et les achats sont calculés par le serveur. Il y a un seul tycoon, att
 3. Lancer `rojo serve`.
 4. Dans Studio, ouvrir un modèle « Baseplate », puis cliquer sur **Connect** dans le plugin Rojo et accepter la synchronisation.
 5. Lancer la partie avec F5.
+6. Pour tester la sauvegarde : enregistrer le jeu sur Roblox (Fichier > Sauvegarder sur Roblox), puis activer « Permettre à Studio d'accéder aux services API » dans Paramètres d'expérience > Sécurité.
 
 ## Organisation
 
 - `default.project.json` : correspondance entre les fichiers et l'arborescence de Studio.
 - `src/server` : scripts exécutés par le serveur.
   - `Config.luau` : réglages de l'économie.
+  - `Sauvegarde.luau` : lecture et écriture des progressions.
   - `Tycoon.server.luau` : boucle de jeu.
   - `BlocCouleur.server.luau` : premier script d'essai (phase 0).
+- `docs/economie.xlsx` : calcul des prix et des temps d'attente.
 - `JOURNAL-IA.md` : consignes données à l'IA, résultats et corrections.

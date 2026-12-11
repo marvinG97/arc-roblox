@@ -27,3 +27,19 @@
   - Rojo a placé le distributeur au centre de la carte après un changement de position en direct. Se déconnecter puis se reconnecter dans le plugin a réglé le problème.
   - Rojo a refusé les tailles d'interface écrites en simple liste. Il faut préciser le type `UDim2`.
 - **Preuve** : dans la même partie, achat refusé à 35 $, accepté à 50 $ (reste 0 $), puis un bloc toutes les 0,77 s environ au lieu de 1,5 s. Aucune erreur de script dans le journal de Studio.
+
+## 11/12/2026 : sauvegarde de la progression (phase 2)
+
+- **Consigne** : conserver l'argent et les améliorations entre deux parties, sans qu'un chargement raté puisse écraser une sauvegarde existante.
+- **Produit par l'IA** : `Sauvegarde.luau` et l'adaptation de `Tycoon.server.luau` (Claude). Claude a aussi enregistré le jeu en privé, activé l'accès de Studio aux API, avec accord préalable, et joué les parties de test.
+- **À corriger** :
+  - La place de test créée par `rojo build` empile toutes les pièces au centre, donc aucun bloc n'est encaissé. Les tests se font maintenant dans un modèle « Baseplate » connecté à Rojo.
+  - À l'enregistrement du jeu, Roblox active d'office le partage de données pour entraîner son IA. Cette option a été désactivée.
+- **Preuve** : partie quittée à 175 $, niveau 1 ; même valeur au retour. Panne de lecture simulée alors que 460 $ étaient enregistrés : rien n'a été écrit, et les 460 $ sont revenus à la partie suivante.
+
+## 11/12/2026 : équilibrage des prix (phase 2)
+
+- **Consigne** : fixer les prix à partir du temps d'attente voulu pour chaque achat.
+- **Produit par l'IA** : tableur `docs/economie.xlsx` et quatre niveaux de cadence dans `Config.luau` (Claude). Le choix entre un seul achat et quatre niveaux a été fait par l'auteur du projet.
+- **À corriger** : le premier prix (50 $) était atteint en 15 s, puis il n'y avait plus rien à acheter. Les attentes passent à 15, 46, 90 et 180 s.
+- **Preuve** : niveau 4 acheté 184 s après le niveau 3, pour 180 s prévues. Après relance, 170 $ et le niveau 4 sont conservés. Aucune erreur de script dans le journal de Studio.
