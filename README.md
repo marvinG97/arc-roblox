@@ -45,5 +45,6 @@ L'argent et les achats sont calculés par le serveur. Chaque joueur reçoit son 
   - `Tycoon.server.luau` : boucle de jeu.
   - `BlocCouleur.server.luau` : premier script d'essai (phase 0).
 - `docs/tests-joueurs.md` : message aux testeurs et relevé de leurs retours.
+- `docs/page-du-jeu.md` : présentation et réglages de la page Roblox.
 - `docs/economie.xlsx` : calcul des prix et des temps d'attente.
 - `JOURNAL-IA.md` : consignes données à l'IA, résultats et corrections.

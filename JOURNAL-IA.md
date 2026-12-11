@@ -52,7 +52,7 @@
   - La première version cherchait un joueur dans la liste des emplacements avec `table.find`, qui s'arrête à la première case vide. Erreur repérée à la relecture, avant le test.
   - L'étiquette du bouton cachait l'enseigne, qui a été relevée.
   - Les pièces empilées au centre (phase 2) venaient de la propriété `Position`, que `rojo build` n'enregistre pas. Le projet utilise maintenant `CFrame`.
-- **Preuve** : partie à deux joueurs dans Studio. Chacun gagne son argent ; Player2 achète chez lui, puis reste avec 170 $ sur le bouton de Player1 sans rien dépenser ; il réapparaît chez lui ; à son départ, son emplacement est libéré et Player1 continue. Dans le vrai jeu, la sauvegarde de la phase 2 est reprise (280 $, niveau 4) puis enregistrée à 655 $. Aucune erreur de script. Non testé : serveur plein et plus de deux joueurs.
+- **Preuve** : partie à deux joueurs dans Studio. Chacun gagne son argent ; Player2 achète chez lui, puis reste avec 170 $ sur le bouton de Player1 sans rien dépenser ; il réapparaît chez lui ; à son départ, son emplacement est libéré et Player1 continue. Dans le vrai jeu, la sauvegarde de la phase 2 est reprise (280 $, niveau 4) puis enregistrée à 655 $. Aucune erreur de script. Non testé : plus de deux joueurs à la fois.
 
 ## 11/12/2026 : première tentative de publication (phase 3)
 
@@ -62,3 +62,10 @@
   - L'IA a relancé plusieurs fois la demande de contrôle d'âge, ce qui remplaçait le code QR à scanner. Le code a ensuite été affiché en grand.
   - Roblox refuse la mise en public des comptes trop récents. D'après sa documentation, il faut deux jours d'ancienneté, soit le 13/12/2026.
 - **Preuve** : contrôle d'âge accepté ; le jeu reste privé en attendant ce délai.
+
+## 11/12/2026 : serveur plein et page du jeu (phase 3)
+
+- **Consigne** : avancer sur ce qui ne dépend pas du délai de Roblox.
+- **Produit par l'IA** : test du serveur plein et texte de présentation `docs/page-du-jeu.md` (Claude).
+- **À corriger** : au premier essai, les deux clients de test ont planté faute de mémoire, car trop de fenêtres Studio étaient ouvertes. Le test a réussi après leur fermeture.
+- **Preuve** : copie de test à un seul emplacement, deux joueurs. Player2 est mis en attente, reçoit l'emplacement dès le départ de Player1, puis gagne de l'argent.
