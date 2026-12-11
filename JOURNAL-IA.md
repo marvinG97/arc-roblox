@@ -69,3 +69,12 @@
 - **Produit par l'IA** : test du serveur plein et texte de présentation `docs/page-du-jeu.md` (Claude).
 - **À corriger** : au premier essai, les deux clients de test ont planté faute de mémoire, car trop de fenêtres Studio étaient ouvertes. Le test a réussi après leur fermeture.
 - **Preuve** : copie de test à un seul emplacement, deux joueurs. Player2 est mis en attente, reçoit l'emplacement dès le départ de Player1, puis gagne de l'argent.
+
+## 11/12/2026 : nom, icône et miniature (phase 3)
+
+- **Consigne** : proposer une icône et une miniature pour la page du jeu.
+- **Produit par l'IA** : script `docs/visuels/generer.py`, qui dessine deux icônes et une miniature à partir du décor du jeu, puis mise en ligne (Claude). L'icône et le nom ont été choisis par l'auteur du projet.
+- **À corriger** :
+  - Au premier rendu, le titre passait sur le distributeur et des éléments étaient coupés.
+  - Le nom « Arc Roblox » n'était pas permis : Roblox interdit son propre nom dans le titre d'un jeu. Il devient « Arc Tycoon ».
+- **Preuve** : nom, icône et miniature enregistrés sur la page du jeu, toujours privée.

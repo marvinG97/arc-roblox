@@ -13,6 +13,8 @@ Description en place sur Roblox depuis le 11/12/2026 (1 000 caractères au plus)
 
 ## Réglages
 
+- Nom : Arc Tycoon. Roblox interdit « Roblox » dans le nom d'un jeu.
+- Icône : `visuels/icone-b.png` ; miniature : `visuels/miniature.png`, en ligne depuis le 11/12/2026.
 - Public prévu : 16 ans et plus (questionnaire : « Non » aux deux questions).
 - Joueurs par serveur : 6 (réglé le 11/12/2026), comme le nombre d'emplacements dans `Config.luau`.
-- À faire : icône et miniature. Le genre ne peut être changé que tous les 3 mois, à choisir avec soin.
+- À faire : genre, modifiable seulement tous les 3 mois.
