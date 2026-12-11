@@ -53,3 +53,12 @@
   - L'étiquette du bouton cachait l'enseigne, qui a été relevée.
   - Les pièces empilées au centre (phase 2) venaient de la propriété `Position`, que `rojo build` n'enregistre pas. Le projet utilise maintenant `CFrame`.
 - **Preuve** : partie à deux joueurs dans Studio. Chacun gagne son argent ; Player2 achète chez lui, puis reste avec 170 $ sur le bouton de Player1 sans rien dépenser ; il réapparaît chez lui ; à son départ, son emplacement est libéré et Player1 continue. Dans le vrai jeu, la sauvegarde de la phase 2 est reprise (280 $, niveau 4) puis enregistrée à 655 $. Aucune erreur de script. Non testé : serveur plein et plus de deux joueurs.
+
+## 11/12/2026 : première tentative de publication (phase 3)
+
+- **Consigne** : rendre le jeu public pour les 16 ans et plus.
+- **Produit par l'IA** : version publiée en privé et questionnaire de contenu rempli depuis Studio (Claude). Le contrôle d'âge a été fait par l'auteur du projet.
+- **À corriger** :
+  - L'IA a relancé plusieurs fois la demande de contrôle d'âge, ce qui remplaçait le code QR à scanner. Le code a ensuite été affiché en grand.
+  - Roblox refuse la mise en public des comptes trop récents. D'après sa documentation, il faut deux jours d'ancienneté, soit le 13/12/2026.
+- **Preuve** : contrôle d'âge accepté ; le jeu reste privé en attendant ce délai.
