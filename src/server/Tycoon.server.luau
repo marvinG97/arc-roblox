@@ -8,9 +8,13 @@ local Config = require(ServerScriptService:WaitForChild("Config"))
 
 local tycoon = Workspace:WaitForChild("Tycoon")
 local dropper = tycoon:WaitForChild("Dropper")
+local convoyeur = tycoon:WaitForChild("Convoyeur")
 local dossierBlocs = tycoon:WaitForChild("Blocs")
 
 local cadence = Config.CADENCE_DEPART
+
+-- Le tapis est ancré : il ne bouge pas, mais sa vitesse entraîne ce qui est posé dessus.
+convoyeur.AssemblyLinearVelocity = Vector3.new(0, 0, -Config.VITESSE_CONVOYEUR)
 
 local function creerBloc()
 	local bloc = Instance.new("Part")

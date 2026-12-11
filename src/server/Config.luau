@@ -3,5 +3,6 @@
 
 return {
 	CADENCE_DEPART = 1.5, -- secondes entre deux blocs
+	VITESSE_CONVOYEUR = 8, -- studs par seconde (1 stud = environ 28 cm)
 	DUREE_VIE_BLOC = 30, -- secondes avant suppression d'un bloc perdu
 }

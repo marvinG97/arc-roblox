@@ -46,6 +46,33 @@
         },
         "Blocs": {
           "$className": "Folder"
+        },
+        "Convoyeur": {
+          "$className": "Part",
+          "$properties": {
+            "Anchored": true,
+            "Size": [6, 1, 40],
+            "Position": [20, 1, -42],
+            "Color": [0.15, 0.15, 0.15]
+          }
+        },
+        "BordGauche": {
+          "$className": "Part",
+          "$properties": {
+            "Anchored": true,
+            "Size": [1, 2, 40],
+            "Position": [16.5, 1.5, -42],
+            "Color": [0.5, 0.5, 0.5]
+          }
+        },
+        "BordDroit": {
+          "$className": "Part",
+          "$properties": {
+            "Anchored": true,
+            "Size": [1, 2, 40],
+            "Position": [23.5, 1.5, -42],
+            "Color": [0.5, 0.5, 0.5]
+          }
         }
       }
     }
