@@ -6,6 +6,24 @@
       "$path": "src/server"
     },
     "Workspace": {
+      "Baseplate": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "Locked": true,
+          "Size": [2048, 16, 2048],
+          "Position": [0, -8, 0],
+          "Color": [0.36, 0.36, 0.36]
+        }
+      },
+      "SpawnLocation": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "Size": [12, 1, 12],
+          "Position": [0, 0.5, 0]
+        }
+      },
       "BlocCouleur": {
         "$className": "Part",
         "$properties": {
@@ -13,6 +31,21 @@
           "Size": [8, 1, 8],
           "Position": [0, 0.5, -20],
           "Color": [0.6, 0.6, 0.6]
+        }
+      },
+      "Tycoon": {
+        "$className": "Folder",
+        "Dropper": {
+          "$className": "Part",
+          "$properties": {
+            "Anchored": true,
+            "Size": [4, 2, 4],
+            "Position": [20, 9, -26],
+            "Color": [0.2, 0.45, 0.85]
+          }
+        },
+        "Blocs": {
+          "$className": "Folder"
         }
       }
     }
