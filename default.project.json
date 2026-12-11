@@ -73,6 +73,15 @@
             "Position": [23.5, 1.5, -42],
             "Color": [0.5, 0.5, 0.5]
           }
+        },
+        "Collecteur": {
+          "$className": "Part",
+          "$properties": {
+            "Anchored": true,
+            "Size": [8, 4, 2],
+            "Position": [20, 2, -63],
+            "Color": [0.2, 0.7, 0.3]
+          }
         }
       }
     }
