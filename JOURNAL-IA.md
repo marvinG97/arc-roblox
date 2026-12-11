@@ -43,3 +43,13 @@
 - **Produit par l'IA** : tableur `docs/economie.xlsx` et quatre niveaux de cadence dans `Config.luau` (Claude). Le choix entre un seul achat et quatre niveaux a été fait par l'auteur du projet.
 - **À corriger** : le premier prix (50 $) était atteint en 15 s, puis il n'y avait plus rien à acheter. Les attentes passent à 15, 46, 90 et 180 s.
 - **Preuve** : niveau 4 acheté 184 s après le niveau 3, pour 180 s prévues. Après relance, 170 $ et le niveau 4 sont conservés. Aucune erreur de script dans le journal de Studio.
+
+## 11/12/2026 : un tycoon par joueur (phase 3)
+
+- **Consigne** : commencer la phase 3 (publication et tests). Avant de publier, régler le cas du deuxième joueur, qui ne pouvait que regarder.
+- **Produit par l'IA** : `Tycoon.server.luau` réécrit pour copier un modèle de tycoon à chaque arrivée, six emplacements dans `Config.luau`, une enseigne au nom du joueur et la grille `docs/tests-joueurs.md` (Claude).
+- **À corriger** :
+  - La première version cherchait un joueur dans la liste des emplacements avec `table.find`, qui s'arrête à la première case vide. Erreur repérée à la relecture, avant le test.
+  - L'étiquette du bouton cachait l'enseigne, qui a été relevée.
+  - Les pièces empilées au centre (phase 2) venaient de la propriété `Position`, que `rojo build` n'enregistre pas. Le projet utilise maintenant `CFrame`.
+- **Preuve** : partie à deux joueurs dans Studio. Chacun gagne son argent ; Player2 achète chez lui, puis reste avec 170 $ sur le bouton de Player1 sans rien dépenser ; il réapparaît chez lui ; à son départ, son emplacement est libéré et Player1 continue. Dans le vrai jeu, la sauvegarde de la phase 2 est reprise (280 $, niveau 4) puis enregistrée à 655 $. Aucune erreur de script. Non testé : serveur plein et plus de deux joueurs.

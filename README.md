@@ -2,7 +2,7 @@
 
 Jeu Roblox de type tycoon, codé en Luau avec l'aide d'outils d'IA générative.
 
-**État** : phase 2 terminée. La boucle de base est jouable, et l'argent comme les améliorations sont conservés entre deux parties. Le jeu est enregistré sur Roblox en privé ; il n'est pas encore publié.
+**État** : phase 3 en cours. Le jeu est jouable à plusieurs, et l'argent comme les améliorations sont conservés entre deux parties. Il est enregistré sur Roblox en privé ; il n'est pas encore public.
 
 ## Le jeu
 
@@ -18,7 +18,7 @@ Un distributeur crée des blocs, un convoyeur les transporte et un collecteur le
 
 Les prix sont calculés dans `docs/economie.xlsx` : prix = attente visée × revenu par seconde, puis arrondi.
 
-L'argent et les achats sont calculés par le serveur. Il y a un seul tycoon, attribué au premier joueur arrivé.
+L'argent et les achats sont calculés par le serveur. Chaque joueur reçoit son propre tycoon à l'arrivée, parmi six emplacements, et lui seul peut y acheter. Le tycoon est retiré à son départ.
 
 ## Sauvegarde
 
@@ -33,7 +33,7 @@ L'argent et les achats sont calculés par le serveur. Il y a un seul tycoon, att
 2. Dans ce dossier : `rokit install`, puis `rojo plugin install`.
 3. Lancer `rojo serve`.
 4. Dans Studio, ouvrir un modèle « Baseplate », puis cliquer sur **Connect** dans le plugin Rojo et accepter la synchronisation.
-5. Lancer la partie avec F5.
+5. Lancer la partie avec F5, ou choisir « Serveur & Clients » pour simuler plusieurs joueurs.
 6. Pour tester la sauvegarde : enregistrer le jeu sur Roblox (Fichier > Sauvegarder sur Roblox), puis activer « Permettre à Studio d'accéder aux services API » dans Paramètres d'expérience > Sécurité.
 
 ## Organisation
@@ -44,5 +44,6 @@ L'argent et les achats sont calculés par le serveur. Il y a un seul tycoon, att
   - `Sauvegarde.luau` : lecture et écriture des progressions.
   - `Tycoon.server.luau` : boucle de jeu.
   - `BlocCouleur.server.luau` : premier script d'essai (phase 0).
+- `docs/tests-joueurs.md` : message aux testeurs et relevé de leurs retours.
 - `docs/economie.xlsx` : calcul des prix et des temps d'attente.
 - `JOURNAL-IA.md` : consignes données à l'IA, résultats et corrections.

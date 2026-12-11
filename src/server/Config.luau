@@ -8,6 +8,17 @@ return {
 	DUREE_VIE_BLOC = 30, -- secondes avant suppression d'un bloc perdu
 	INTERVALLE_SAUVEGARDE = 60, -- secondes entre deux sauvegardes automatiques
 
+	-- Emplacements des tycoons autour du point de départ : position au sol et rotation en degrés.
+	-- Leur nombre doit être égal au nombre maximal de joueurs par serveur, réglé sur Roblox.
+	EMPLACEMENTS = {
+		{ x = 0, rotation = 0 },
+		{ x = 0, rotation = 180 },
+		{ x = 45, rotation = 0 },
+		{ x = -45, rotation = 180 },
+		{ x = -45, rotation = 0 },
+		{ x = 45, rotation = 180 },
+	},
+
 	-- Améliorations achetées l'une après l'autre (une liste de dictionnaires, en Python).
 	-- Les prix viennent du tableur docs/economie.xlsx.
 	NIVEAUX = {

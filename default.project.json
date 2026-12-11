@@ -12,7 +12,7 @@
           "Anchored": true,
           "Locked": true,
           "Size": [2048, 16, 2048],
-          "Position": [0, -8, 0],
+          "CFrame": [0, -8, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
           "Color": [0.36, 0.36, 0.36]
         }
       },
@@ -21,7 +21,7 @@
         "$properties": {
           "Anchored": true,
           "Size": [12, 1, 12],
-          "Position": [0, 0.5, 0]
+          "CFrame": [0, 0.5, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1]
         }
       },
       "BlocCouleur": {
@@ -29,18 +29,20 @@
         "$properties": {
           "Anchored": true,
           "Size": [8, 1, 8],
-          "Position": [0, 0.5, -20],
+          "CFrame": [0, 0.5, -20, 1, 0, 0, 0, 1, 0, 0, 0, 1],
           "Color": [0.6, 0.6, 0.6]
         }
-      },
-      "Tycoon": {
-        "$className": "Folder",
+      }
+    },
+    "ServerStorage": {
+      "ModeleTycoon": {
+        "$className": "Model",
         "Dropper": {
           "$className": "Part",
           "$properties": {
             "Anchored": true,
             "Size": [4, 2, 4],
-            "Position": [20, 9, -26],
+            "CFrame": [20, 9, -26, 1, 0, 0, 0, 1, 0, 0, 0, 1],
             "Color": [0.2, 0.45, 0.85]
           }
         },
@@ -52,7 +54,7 @@
           "$properties": {
             "Anchored": true,
             "Size": [6, 1, 40],
-            "Position": [20, 1, -42],
+            "CFrame": [20, 1, -42, 1, 0, 0, 0, 1, 0, 0, 0, 1],
             "Color": [0.15, 0.15, 0.15]
           }
         },
@@ -61,7 +63,7 @@
           "$properties": {
             "Anchored": true,
             "Size": [1, 2, 40],
-            "Position": [16.5, 1.5, -42],
+            "CFrame": [16.5, 1.5, -42, 1, 0, 0, 0, 1, 0, 0, 0, 1],
             "Color": [0.5, 0.5, 0.5]
           }
         },
@@ -70,7 +72,7 @@
           "$properties": {
             "Anchored": true,
             "Size": [1, 2, 40],
-            "Position": [23.5, 1.5, -42],
+            "CFrame": [23.5, 1.5, -42, 1, 0, 0, 0, 1, 0, 0, 0, 1],
             "Color": [0.5, 0.5, 0.5]
           }
         },
@@ -79,8 +81,35 @@
           "$properties": {
             "Anchored": true,
             "Size": [8, 4, 2],
-            "Position": [20, 2, -63],
+            "CFrame": [20, 2, -63, 1, 0, 0, 0, 1, 0, 0, 0, 1],
             "Color": [0.2, 0.7, 0.3]
+          }
+        },
+        "Enseigne": {
+          "$className": "Part",
+          "$properties": {
+            "Anchored": true,
+            "Size": [14, 6, 1],
+            "CFrame": [0, 12, -60, 1, 0, 0, 0, 1, 0, 0, 0, 1],
+            "Color": [0.2, 0.45, 0.85]
+          },
+          "Etiquette": {
+            "$className": "SurfaceGui",
+            "$properties": {
+              "Face": "Back",
+              "CanvasSize": [700, 300],
+              "LightInfluence": 0
+            },
+            "Texte": {
+              "$className": "TextLabel",
+              "$properties": {
+                "Size": { "UDim2": [[1, 0], [1, 0]] },
+                "BackgroundTransparency": 1,
+                "TextColor3": [1, 1, 1],
+                "TextScaled": true,
+                "Text": "Tycoon"
+              }
+            }
           }
         },
         "BoutonAchat": {
@@ -88,7 +117,7 @@
           "$properties": {
             "Anchored": true,
             "Size": [8, 0.5, 8],
-            "Position": [0, 0.25, -45],
+            "CFrame": [0, 0.25, -45, 1, 0, 0, 0, 1, 0, 0, 0, 1],
             "Color": [0.85, 0.25, 0.25]
           },
           "Etiquette": {
@@ -96,7 +125,8 @@
             "$properties": {
               "Size": { "UDim2": [[0, 200], [0, 50]] },
               "StudsOffset": [0, 5, 0],
-              "AlwaysOnTop": true
+              "AlwaysOnTop": true,
+              "MaxDistance": 70
             },
             "Texte": {
               "$className": "TextLabel",
