@@ -43,6 +43,19 @@ local function estEntierPositif(valeur)
 	return type(valeur) == "number" and valeur >= 0 and valeur % 1 == 0
 end
 
+-- Argent et niveau existent depuis la phase 2. Les autres champs, ajoutés ensuite, peuvent manquer.
+local function estLisible(donnees)
+	if type(donnees) ~= "table" or donnees.argent == nil or donnees.niveau == nil then
+		return false
+	end
+	for _, valeur in donnees do
+		if not estEntierPositif(valeur) then
+			return false
+		end
+	end
+	return true
+end
+
 -- Renvoie true et les données (nil pour un nouveau joueur), ou false si la lecture a échoué.
 function Sauvegarde.charger(joueur)
 	local reussi, donnees = essayer("Chargement", function()
@@ -52,10 +65,7 @@ function Sauvegarde.charger(joueur)
 		return false
 	end
 	-- Une sauvegarde illisible compte comme un échec : mieux vaut la garder que l'écraser.
-	if
-		donnees ~= nil
-		and not (type(donnees) == "table" and estEntierPositif(donnees.argent) and estEntierPositif(donnees.niveau))
-	then
+	if donnees ~= nil and not estLisible(donnees) then
 		warn("[Sauvegarde] Données illisibles pour " .. joueur.Name)
 		return false
 	end
