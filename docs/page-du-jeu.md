@@ -1,6 +1,6 @@
 # Page du jeu sur Roblox
 
-Texte à coller dans la description (1 000 caractères au plus).
+Description en place sur Roblox depuis le 11/12/2026 (1 000 caractères au plus).
 
 > Construis ton tycoon, bloc après bloc !
 >
@@ -13,5 +13,6 @@ Texte à coller dans la description (1 000 caractères au plus).
 
 ## Réglages
 
-- Public : 16 ans et plus (questionnaire : « Non » aux deux questions).
-- Joueurs par serveur : 6, comme le nombre d'emplacements dans `Config.luau`.
+- Public prévu : 16 ans et plus (questionnaire : « Non » aux deux questions).
+- Joueurs par serveur : 6 (réglé le 11/12/2026), comme le nombre d'emplacements dans `Config.luau`.
+- À faire : icône et miniature. Le genre ne peut être changé que tous les 3 mois, à choisir avec soin.
