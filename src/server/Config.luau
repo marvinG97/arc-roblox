@@ -9,7 +9,11 @@ return {
 	INTERVALLE_SAUVEGARDE = 60, -- secondes entre deux sauvegardes automatiques
 
 	-- Améliorations achetées l'une après l'autre (une liste de dictionnaires, en Python).
+	-- Les prix viennent du tableur docs/economie.xlsx.
 	NIVEAUX = {
-		{ prix = 50, cadence = 0.75 },
+		{ prix = 50, cadence = 1.2 },
+		{ prix = 190, cadence = 1.0 },
+		{ prix = 450, cadence = 0.75 },
+		{ prix = 1200, cadence = 0.5 },
 	},
 }
